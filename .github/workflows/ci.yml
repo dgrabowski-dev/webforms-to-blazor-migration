@@ -76,6 +76,7 @@ jobs:
       - name: Generate idempotent migration script
         run: |
           dotnet tool restore
+          dotnet restore src/RiversideGym.Infrastructure/RiversideGym.Infrastructure.csproj
           dotnet ef migrations script --idempotent \
             --project src/RiversideGym.Infrastructure/RiversideGym.Infrastructure.csproj \
             --output artifacts/migrate-app-schema.sql
