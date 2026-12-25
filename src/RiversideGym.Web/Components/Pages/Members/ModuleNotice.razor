@@ -1,0 +1,20 @@
+@inject CutoverService Cutover
+
+@* Before cutover, the module is reachable here by direct link only, so it can be tested on live data. *@
+@if (showNotice)
+{
+    <div class="notice">
+        Preview: users are still sent to the legacy app for this module.
+        Switch it on the <a href="admin/cutover">Migration status</a> page when it is ready.
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string ModuleKey { get; set; } = "";
+
+    private bool showNotice;
+
+    protected override async Task OnInitializedAsync() =>
+        showNotice = !await Cutover.IsOnModernAsync(ModuleKey, CancellationToken.None);
+}

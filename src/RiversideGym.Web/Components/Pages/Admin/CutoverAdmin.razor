@@ -1,0 +1,75 @@
+@page "/admin/cutover"
+@inject CutoverService Cutover
+@inject NavigationManager Navigation
+
+<PageTitle>Migration status</PageTitle>
+
+<h1>Migration status</h1>
+<p>
+    Both apps read this table. Moving a module sends its users to the other app within about
+    30 seconds (the legacy app's cache time), with no deployment. Rolling back works the same way.
+</p>
+<p class="notice">
+    Known limitation: this page has no sign-in yet, because authentication has not been migrated.
+    In a real deployment it would be limited to an admin role.
+</p>
+
+@if (cutovers is null)
+{
+    <p class="muted">Loading…</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr><th>Module</th><th>Served by</th><th>Last changed (UTC)</th><th>By</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var cutover in cutovers)
+            {
+                <tr>
+                    <td>@cutover.ModuleKey</td>
+                    <td>@cutover.Target</td>
+                    <td>@cutover.ChangedAtUtc.ToString("dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)</td>
+                    <td>@cutover.ChangedBy</td>
+                    <td>
+                        @if (cutover.Target == CutoverTarget.Legacy)
+                        {
+                            <button disabled="@(!AppModule.ImplementedInModernApp.Contains(cutover.ModuleKey))"
+                                    @onclick="() => SwitchAsync(cutover.ModuleKey, CutoverTarget.Modern)">Move to modern</button>
+                        }
+                        else
+                        {
+                            <button class="secondary" @onclick="() => SwitchAsync(cutover.ModuleKey, CutoverTarget.Legacy)">Roll back to legacy</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (error is not null)
+    {
+        <p class="errors">@error</p>
+    }
+}
+
+@code {
+    private IReadOnlyList<ModuleCutover>? cutovers;
+    private string? error;
+
+    protected override async Task OnInitializedAsync() => cutovers = await Cutover.GetAllAsync(CancellationToken.None);
+
+    private async Task SwitchAsync(string moduleKey, CutoverTarget target)
+    {
+        var result = await Cutover.SwitchAsync(moduleKey, target, CancellationToken.None);
+        if (!result.Succeeded)
+        {
+            error = string.Join(" ", result.Errors);
+            return;
+        }
+
+        // Full reload so the navigation menu picks up the new routing.
+        Navigation.Refresh(forceReload: true);
+    }
+}

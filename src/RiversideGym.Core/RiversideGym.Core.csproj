@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain types and business rules. No reference to EF Core or ASP.NET Core. -->
+</Project>

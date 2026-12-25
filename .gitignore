@@ -1,0 +1,33 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+artifacts/
+
+# Local secrets: never commit these
+.env
+legacy/RiversideGym.Legacy/connectionStrings.config
+appsettings.*.local.json
+
+# IIS Express / legacy tooling
+legacy/RiversideGym.Legacy/Web.BindingRedirects.config
+
+# Shared baseline: local secrets, IDE and test output
+*.suo
+.idea/
+.vscode/
+*.log
+coverage/
+*.trx
+.DS_Store
+Thumbs.db
+.env.local
+secrets.json
+*.local.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk

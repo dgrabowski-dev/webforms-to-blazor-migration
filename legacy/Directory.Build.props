@@ -1,0 +1,3 @@
+<Project>
+  <!-- Stops the modern (.NET 10) settings in the root Directory.Build.props applying to the legacy app. -->
+</Project>

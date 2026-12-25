@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/legacy/">
+    <Project Path="legacy/RiversideGym.Legacy/RiversideGym.Legacy.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/RiversideGym.Core/RiversideGym.Core.csproj" />
+    <Project Path="src/RiversideGym.Infrastructure/RiversideGym.Infrastructure.csproj" />
+    <Project Path="src/RiversideGym.Web/RiversideGym.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RiversideGym.Core.Tests/RiversideGym.Core.Tests.csproj" />
+    <Project Path="tests/RiversideGym.IntegrationTests/RiversideGym.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

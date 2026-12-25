@@ -1,0 +1,24 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="RiversideGym.Legacy.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Riverside Gym</title>
+    <link href="~/Content/site.css" rel="stylesheet" runat="server" />
+</head>
+<body>
+    <form id="MainForm" runat="server">
+        <header class="banner">Riverside Gym <span class="tag">Legacy Web Forms</span></header>
+        <nav>
+            <asp:Repeater ID="NavRepeater" runat="server">
+                <ItemTemplate>
+                    <a href="<%#: Eval("Url") %>" class="<%#: Eval("CssClass") %>"><%#: Eval("Title") %></a>
+                </ItemTemplate>
+            </asp:Repeater>
+        </nav>
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </form>
+</body>
+</html>

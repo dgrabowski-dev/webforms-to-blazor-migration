@@ -1,0 +1,51 @@
+@page "/members"
+@inject MemberService Members
+
+<PageTitle>Members</PageTitle>
+
+<h1>Members</h1>
+<ModuleNotice ModuleKey="@AppModule.Members" />
+
+<form class="toolbar" @onsubmit="SearchAsync">
+    <input @bind="term" placeholder="Name or email" aria-label="Search members" />
+    <button type="submit">Search</button>
+    <a class="button" href="members/new">Add member</a>
+</form>
+
+@if (members is null)
+{
+    <p class="muted">Loading…</p>
+}
+else if (members.Count == 0)
+{
+    <p>No members found.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr><th>Name</th><th>Email</th><th>Membership</th><th>Joined</th><th>Active</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var member in members)
+            {
+                <tr>
+                    <td><a href="members/@member.MemberId">@member.LastName, @member.FirstName</a></td>
+                    <td>@member.Email</td>
+                    <td>@member.MembershipType</td>
+                    <td>@member.JoinedOn.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
+                    <td>@(member.IsActive ? "Yes" : "No")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private string? term;
+    private IReadOnlyList<Member>? members;
+
+    protected override Task OnInitializedAsync() => SearchAsync();
+
+    private async Task SearchAsync() => members = await Members.SearchAsync(term, CancellationToken.None);
+}

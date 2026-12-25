@@ -1,0 +1,146 @@
+@page "/members/new"
+@page "/members/{MemberId:int}"
+@inject MemberService Members
+@inject IAuditLog AuditLog
+@inject NavigationManager Navigation
+
+@*
+    The member id comes from the route, so every browser tab edits its own member.
+    This fixes the legacy defect where the id was kept in Session and shared between tabs.
+*@
+
+<PageTitle>@Title</PageTitle>
+
+<h1>@Title</h1>
+<ModuleNotice ModuleKey="@AppModule.Members" />
+
+@if (notFound)
+{
+    <p>That member does not exist. <a href="members">Back to members</a></p>
+}
+else if (form is not null)
+{
+    <EditForm Model="form" OnValidSubmit="SaveAsync" FormName="member">
+        <DataAnnotationsValidator />
+
+        <div class="field">
+            <label for="first-name">First name</label>
+            <InputText id="first-name" @bind-Value="form.FirstName" />
+        </div>
+        <div class="field">
+            <label for="last-name">Last name</label>
+            <InputText id="last-name" @bind-Value="form.LastName" />
+        </div>
+        <div class="field">
+            <label for="email">Email</label>
+            <InputText id="email" type="email" @bind-Value="form.Email" />
+        </div>
+        <div class="field">
+            <label for="phone">Phone</label>
+            <InputText id="phone" @bind-Value="form.Phone" />
+        </div>
+        <div class="field">
+            <label for="membership">Membership</label>
+            <InputSelect id="membership" @bind-Value="form.MembershipType">
+                @foreach (var type in Enum.GetValues<MembershipType>())
+                {
+                    <option value="@type">@type</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="field">
+            <label for="active">Active</label>
+            <InputCheckbox id="active" @bind-Value="form.IsActive" />
+        </div>
+
+        <ValidationSummary />
+        @if (errors.Count > 0)
+        {
+            <ul class="errors">
+                @foreach (var error in errors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        }
+
+        <button type="submit" disabled="@saving">Save</button>
+        <a href="members">Cancel</a>
+    </EditForm>
+
+    @if (history.Count > 0)
+    {
+        <h2>History</h2>
+        <table>
+            <thead><tr><th>When (UTC)</th><th>Who</th><th>What</th></tr></thead>
+            <tbody>
+                @foreach (var entry in history)
+                {
+                    <tr>
+                        <td>@entry.ChangedAtUtc.ToString("dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)</td>
+                        <td>@entry.ChangedBy</td>
+                        <td>@entry.Action: @entry.Changes</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    [Parameter]
+    public int? MemberId { get; set; }
+
+    private MemberForm? form;
+    private bool notFound;
+    private bool saving;
+    private IReadOnlyList<string> errors = [];
+    private IReadOnlyList<AuditEntry> history = [];
+
+    private string Title => MemberId is null ? "Add member" : "Edit member";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        errors = [];
+        notFound = false;
+        history = [];
+        if (MemberId is not int id)
+        {
+            form = new MemberForm();
+            return;
+        }
+
+        var member = await Members.FindAsync(id, CancellationToken.None);
+        notFound = member is null;
+        form = member is null ? null : MemberForm.From(member);
+        history = await AuditLog.ForEntityAsync(MemberService.AuditEntityType, id.ToString(System.Globalization.CultureInfo.InvariantCulture), CancellationToken.None);
+    }
+
+    private async Task SaveAsync()
+    {
+        if (form is null || saving)
+        {
+            return;
+        }
+
+        saving = true;
+        try
+        {
+            var result = MemberId is int id
+                ? await Members.UpdateAsync(id, form.ToInput(), CancellationToken.None)
+                : await Members.AddAsync(form.ToInput(), CancellationToken.None);
+
+            if (result.Succeeded)
+            {
+                Navigation.NavigateTo("members");
+                return;
+            }
+
+            errors = result.Errors;
+        }
+        finally
+        {
+            saving = false;
+        }
+    }
+}

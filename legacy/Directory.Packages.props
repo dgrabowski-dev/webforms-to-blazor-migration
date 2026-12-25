@@ -1,0 +1,6 @@
+<Project>
+  <!-- The legacy app manages its own package versions, as it did before the migration started. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>

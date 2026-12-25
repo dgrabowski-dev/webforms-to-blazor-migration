@@ -1,0 +1,3 @@
+[*.cs]
+# Test names read as sentences: Add_rejects_invalid_input.
+dotnet_diagnostic.CA1707.severity = none

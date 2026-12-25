@@ -1,0 +1,16 @@
+<Project Sdk="MSBuild.SDK.SystemWeb">
+  <!-- SDK-style Web Forms project (MSBuild.SDK.SystemWeb) so the legacy app builds with `dotnet build` in CI.
+       The code itself is classic .NET Framework 4.8 Web Forms. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>RiversideGym.Legacy</RootNamespace>
+    <AssemblyName>RiversideGym.Legacy</AssemblyName>
+    <GeneratedBindingRedirectsAction>Overwrite</GeneratedBindingRedirectsAction>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+</Project>

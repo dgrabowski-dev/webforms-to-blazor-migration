@@ -1,0 +1,15 @@
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+.banner { background: #3b4a6b; color: #fff; padding: 12px 20px; font-size: 20px; }
+.banner .tag { font-size: 12px; background: #c0392b; padding: 2px 8px; margin-left: 10px; border-radius: 3px; }
+nav { background: #dde3ee; padding: 8px 20px; }
+nav a { margin-right: 16px; color: #23395d; }
+nav a.modern::after { content: " \2197"; }
+main { padding: 20px; }
+.grid { border-collapse: collapse; background: #fff; margin-top: 12px; }
+.grid th, .grid td { border: 1px solid #bbb; padding: 4px 10px; }
+.grid th { background: #e8e8e8; }
+.form-row { margin-bottom: 8px; }
+.form-row label { display: inline-block; width: 130px; }
+.error { color: #b00020; }
+.message { color: #1d6b2c; font-weight: bold; }
+.button { padding: 3px 10px; border: 1px solid #888; background: #eee; color: #222; text-decoration: none; }

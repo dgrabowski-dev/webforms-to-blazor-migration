@@ -1,0 +1,20 @@
+@page "/Error"
+@using System.Diagnostics
+@attribute [ExcludeFromInteractiveRouting]
+
+<PageTitle>Error</PageTitle>
+
+<h1>Something went wrong</h1>
+<p>The error has been logged. Please try again.</p>
+
+@if (RequestId is not null)
+{
+    <p class="muted">Request ID: <code>@RequestId</code></p>
+}
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId => Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

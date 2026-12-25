@@ -1,0 +1,27 @@
+@inject CutoverService Cutover
+@inject IOptions<LegacyAppOptions> Legacy
+
+@* Mirror of the legacy master page: each module links to whichever app currently serves it. *@
+<nav>
+    <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
+    @if (onModern.Contains(AppModule.Members))
+    {
+        <NavLink href="members">Members</NavLink>
+    }
+    else
+    {
+        <a class="legacy" href="@Legacy.Value.PageUrl("Members.aspx")">Members</a>
+    }
+    <a class="legacy" href="@Legacy.Value.PageUrl("Classes.aspx")">Classes</a>
+    <NavLink href="admin/cutover">Migration status</NavLink>
+</nav>
+
+@code {
+    private HashSet<string> onModern = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var all = await Cutover.GetAllAsync(CancellationToken.None);
+        onModern = all.Where(c => c.Target == CutoverTarget.Modern).Select(c => c.ModuleKey).ToHashSet();
+    }
+}
