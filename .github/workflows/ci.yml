@@ -21,9 +21,9 @@ jobs:
     name: Modern app (.NET 10)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
@@ -65,9 +65,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: modern
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
@@ -81,7 +81,7 @@ jobs:
             --project src/RiversideGym.Infrastructure/RiversideGym.Infrastructure.csproj \
             --output artifacts/migrate-app-schema.sql
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: migration-script
           path: artifacts/migrate-app-schema.sql
@@ -90,13 +90,13 @@ jobs:
     name: Legacy app (.NET Framework 4.8)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
-      - uses: microsoft/setup-msbuild@v2
+      - uses: microsoft/setup-msbuild@v3
 
       - name: Build legacy Web Forms app
         run: msbuild legacy/RiversideGym.Legacy/RiversideGym.Legacy.csproj -restore -p:Configuration=Release -v:minimal
