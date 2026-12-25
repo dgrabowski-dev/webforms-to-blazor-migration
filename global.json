@@ -5,5 +5,8 @@
   },
   "msbuild-sdks": {
     "MSBuild.SDK.SystemWeb": "4.0.107"
+  },
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
   }
 }

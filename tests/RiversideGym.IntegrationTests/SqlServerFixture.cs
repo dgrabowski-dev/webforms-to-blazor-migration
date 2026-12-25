@@ -8,7 +8,7 @@ using Testcontainers.MsSql;
 [assembly: AssemblyFixture(typeof(RiversideGym.IntegrationTests.SqlServerFixture))]
 
 // The tests share one database, and the parity tests compare two reads of the same table, so run them one at a time.
-[assembly: CollectionBehavior(DisableTestParallelization = true)]
+[assembly: Xunit.v3.Parallelization(Mode = Xunit.Sdk.ParallelMode.None)]
 
 namespace RiversideGym.IntegrationTests;
 

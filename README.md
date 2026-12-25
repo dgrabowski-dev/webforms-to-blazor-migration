@@ -110,8 +110,8 @@ I haven't tested the Blazor components or the legacy pages themselves yet. I put
 which cover the data contract between the apps, because that's where a side-by-side migration usually breaks.
 
 ```bash
-dotnet test tests/RiversideGym.Core.Tests
-dotnet test tests/RiversideGym.IntegrationTests   # needs Docker running
+dotnet test --project tests/RiversideGym.Core.Tests
+dotnet test --project tests/RiversideGym.IntegrationTests   # needs Docker running
 ```
 
 CI runs formatting checks, the build, both test suites and a vulnerable-package scan on every push. It also
